@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Marita ❤️</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+text-align:center;
+color:white;
+}
+
+h1{
+font-size:28px;
+padding:20px;
+animation:fade 1.5s ease-in-out;
+}
+
+button{
+padding:14px 24px;
+margin:10px;
+font-size:18px;
+border-radius:30px;
+border:none;
+cursor:pointer;
+transition:0.3s;
+}
+
+.red{
+background:#ff4d6d;
+color:white;
+}
+
+.red:hover{
+transform:scale(1.1);
+}
+
+.gray{
+background:gray;
+color:white;
+cursor:not-allowed;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* falling hearts */
+.heart{
+position:fixed;
+top:-10px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{ transform:translateY(100vh); }
+}
+
+/* explosion hearts */
+.explosion{
+position:fixed;
+font-size:20px;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+0%{opacity:1; transform:translate(0,0) scale(1);}
+100%{opacity:0; transform:translate(var(--x),var(--y)) scale(2);}
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="text">დააწექი ❤️</h1>
+<div id="buttons"></div>
+
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" loop></audio>
+
+<script>
+
+const text = document.getElementById("text");
+const buttons = document.getElementById("buttons");
+const music = document.getElementById("music");
+
+text.onclick = () => {
+music.play();
+text.innerHTML = "Marita, will you be my Valentine? 💘";
+
+buttons.innerHTML = `
+<button class="red" onclick="love(event)">Yes ❤️</button>
+<button class="red" onclick="love(event)">Of course yes ❤️</button>
+<button class="gray">No</button>
+`;
+};
+
+function love(e){
+explodeHearts(e.clientX, e.clientY);
+
+text.innerHTML = "ვიცი ხშირად გაბრაზებ ხოლმე მაგრამ მინდა იცოდე რო ძალიან ძალიან ძალიან მომწონხარ,<br>არავინ და არაფერი მინახავს შენზე მშვენიერი ❤️";
+buttons.innerHTML = "";
+}
+
+/* falling hearts */
+function createHeart(){
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},6000);
+}
+
+setInterval(createHeart,400);
+
+/* explosion effect */
+function explodeHearts(x,y){
+for(let i=0;i<25;i++){
+const heart=document.createElement("div");
+heart.classList.add("explosion");
+heart.innerHTML="❤️";
+heart.style.left=x+"px";
+heart.style.top=y+"px";
+
+const angle=Math.random()*2*Math.PI;
+const radius=100+Math.random()*50;
+
+heart.style.setProperty('--x',Math.cos(angle)*radius+"px");
+heart.style.setProperty('--y',Math.sin(angle)*radius+"px");
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},1000);
+}
+}
+
+</script>
+
+</body>
+</html>
